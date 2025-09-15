@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  api-data-exporter:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - REQUEST_TIMEOUT_SECONDS=10
+      - RATE_LIMIT_DELAY_MS=200
+      - SCHEDULE_ENABLED=true
+      - SCHEDULE_CRON=0 9 * * *
+      - DEFAULT_PROVIDER=coindesk
+      - OUTPUT_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    command: uvicorn server:app --host 0.0.0.0 --port 8000
